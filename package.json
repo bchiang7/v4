@@ -19,7 +19,7 @@
     "start": "npm run develop",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "prepare": "husky install",
+    "prepare": "husky",
     "lint-staged": "lint-staged"
   },
   "lint-staged": {
@@ -73,8 +73,8 @@
     "eslint-plugin-react": "^7.37.5",
     "gatsby-remark-code-titles": "^1.1.0",
     "globals": "^17.15.0",
-    "husky": "^6.0.0",
-    "lint-staged": "^10.1.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3"
   }
 }
