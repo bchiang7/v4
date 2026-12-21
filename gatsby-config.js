@@ -9,6 +9,8 @@ module.exports = {
     image: '/og.png', // Path to your image you placed in the 'static' folder
     twitterUsername: '@bchiang7',
   },
+  // Modern JSX transform (React 19 warns about the classic React.createElement one)
+  jsxRuntime: 'automatic',
   plugins: [
     `gatsby-plugin-styled-components`,
     `gatsby-plugin-image`,

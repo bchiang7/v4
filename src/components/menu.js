@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'gatsby';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
@@ -154,7 +155,8 @@ const StyledSidebar = styled.aside`
   }
 `;
 
-const Menu = () => {
+// `ref` is forwarded to the root element so Nav can animate it with CSSTransition
+const Menu = ({ ref }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -241,7 +243,7 @@ const Menu = () => {
   useOnClickOutside(wrapperRef, () => setMenuOpen(false));
 
   return (
-    <StyledMenu>
+    <StyledMenu ref={ref}>
       <div ref={wrapperRef}>
         <StyledHamburgerButton
           onClick={toggleMenu}
@@ -275,6 +277,10 @@ const Menu = () => {
       </div>
     </StyledMenu>
   );
+};
+
+Menu.propTypes = {
+  ref: PropTypes.oneOfType([PropTypes.func, PropTypes.object]),
 };
 
 export default Menu;

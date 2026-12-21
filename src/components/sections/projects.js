@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { createRef, useState, useEffect, useRef } from 'react';
 import { Link, useStaticQuery, graphql } from 'gatsby';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
@@ -193,7 +193,8 @@ const Projects = () => {
   const [showMore, setShowMore] = useState(false);
   const revealTitle = useRef(null);
   const revealArchiveLink = useRef(null);
-  const revealProjects = useRef([]);
+  // One ref per project: used by ScrollReveal and as the CSSTransition nodeRef
+  const revealProjects = useRef(data.projects.edges.map(() => createRef()));
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -203,7 +204,9 @@ const Projects = () => {
 
     sr.reveal(revealTitle.current, srConfig());
     sr.reveal(revealArchiveLink.current, srConfig());
-    revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 100)));
+    revealProjects.current
+      .filter(ref => ref.current)
+      .forEach((ref, i) => sr.reveal(ref.current, srConfig(i * 100)));
   }, []);
 
   const GRID_LIMIT = 6;
@@ -285,12 +288,13 @@ const Projects = () => {
               projectsToShow.map(({ node }, i) => (
                 <CSSTransition
                   key={i}
+                  nodeRef={revealProjects.current[i]}
                   classNames="fadeup"
                   timeout={i >= GRID_LIMIT ? (i - GRID_LIMIT) * 300 : 300}
                   exit={false}>
                   <StyledProject
                     key={i}
-                    ref={el => (revealProjects.current[i] = el)}
+                    ref={revealProjects.current[i]}
                     style={{
                       transitionDelay: `${i >= GRID_LIMIT ? (i - GRID_LIMIT) * 100 : 0}ms`,
                     }}>
