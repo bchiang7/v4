@@ -49,13 +49,13 @@
     "gatsby-source-filesystem": "^5.16.0",
     "gatsby-transformer-remark": "^6.16.0",
     "gatsby-transformer-sharp": "^5.16.0",
-    "lodash": "^4.17.19",
-    "prismjs": "^1.27.0",
-    "prop-types": "^15.7.2",
+    "lodash": "^4.18.1",
+    "prismjs": "^1.30.0",
+    "prop-types": "^15.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-transition-group": "^4.4.5",
-    "scrollreveal": "^4.0.5",
+    "scrollreveal": "^4.0.9",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
