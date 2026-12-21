@@ -46,7 +46,7 @@
   resolved "https://registry.yarnpkg.com/@babel/compat-data/-/compat-data-7.29.17.tgz#07c7f29164002a95fc8143f2f83c16dfc5d363a0"
   integrity sha512-pC/HCNB1loXYCLB9S7FDieWKJiXH8LJTUGFvVAm+7hWUKBjL07EcvVITNH9KlXdS/TTSbChZHZCYx/yag6LbRw==
 
-"@babel/core@^7.14.0", "@babel/core@^7.20.12":
+"@babel/core@^7.14.0", "@babel/core@^7.20.12", "@babel/core@^7.29.21":
   version "7.29.21"
   resolved "https://registry.yarnpkg.com/@babel/core/-/core-7.29.21.tgz#b70255f0460ce04cddc94af95935db521d13c4be"
   integrity sha512-WD4kaNmOSQGaxkOK22xRSuTBuiMmzUkyikrdDB7chb6WGJjhK+WGoKDWzZYMP7cq7/NLKLhRILEjkS04CgDSxg==
@@ -67,7 +67,7 @@
     json5 "^2.2.3"
     semver "^6.3.1"
 
-"@babel/eslint-parser@^7.13.14", "@babel/eslint-parser@^7.19.1":
+"@babel/eslint-parser@^7.19.1", "@babel/eslint-parser@^7.29.20":
   version "7.29.20"
   resolved "https://registry.yarnpkg.com/@babel/eslint-parser/-/eslint-parser-7.29.20.tgz#f0a8facd917a3c844a886af252896bbc3d6963df"
   integrity sha512-sGXWCjbl+EQqjZEiZ2td/8ENPf9gKDKWkBMYMK359KP4f3e2fDjmXoHI0bBQNGsgYVnGe3pmku8A5pMOxFpwag==
@@ -992,7 +992,7 @@
     "@babel/types" "^7.4.4"
     esutils "^2.0.2"
 
-"@babel/preset-react@^7.13.13", "@babel/preset-react@^7.18.6":
+"@babel/preset-react@^7.18.6", "@babel/preset-react@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/preset-react/-/preset-react-7.29.17.tgz#6ed6ce6ebe3dd81c57fae60893560fd5e36e4b6b"
   integrity sha512-2GHHXNaW5093cVEOux0nXjI0RGw0qgft8l+7Wzcql9ay22UkUKLk3MUntW0PLSP+7JcFzGP/L7C9IypK5nL+yg==

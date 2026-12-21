@@ -61,9 +61,9 @@
     "styled-components": "^5.3.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.14.0",
-    "@babel/eslint-parser": "^7.13.14",
-    "@babel/preset-react": "^7.13.13",
+    "@babel/core": "^7.29.21",
+    "@babel/eslint-parser": "^7.29.20",
+    "@babel/preset-react": "^7.29.17",
     "@eslint/js": "^9.39.5",
     "@upstatement/prettier-config": "^1.1.0",
     "babel-preset-gatsby": "^3.16.0",
