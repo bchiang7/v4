@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Node version is pinned in `.nvmrc` (14.16.0, run `nvm install`); the project uses Gatsby 3 and yarn (`yarn.lock`).
+Node version is pinned in `.nvmrc` (24, run `nvm install`; Gatsby 5 supports Node >=18 <26 and lint-staged needs >=22.22). The project uses Gatsby 5, React 19 and yarn 1 (`yarn.lock`).
 
 - `yarn`: install dependencies
 - `npm start` / `npm run develop`: dev server (http://localhost:8000, GraphiQL at `/___graphql`)
@@ -12,7 +12,7 @@ Node version is pinned in `.nvmrc` (14.16.0, run `nvm install`); the project use
 - `npm run serve`: preview the production build
 - `npm run clean`: clear the Gatsby cache (`.cache/`, `public/`); try this first when GraphQL/schema or image errors look stale
 - `npm run format`: Prettier over all js/jsx/json/md
-- Lint: `npx eslint <file>` (config `@upstatement/eslint-config/react`, plus Prettier via `@upstatement/prettier-config`)
+- Lint: `npx eslint .` (ESLint 9 flat config in `eslint.config.js`, ported from `@upstatement/eslint-config/react`; formatting is left to Prettier via `@upstatement/prettier-config`). ESLint stays on 9 and Babel on 7 until eslint-plugin-react / jsx-a11y / @babel/eslint-parser support ESLint 10 and Gatsby supports Babel 8.
 
 There is no test suite. A Husky pre-commit hook runs `lint-staged`, which applies `prettier --write` and `eslint --fix` to staged files.
 
@@ -33,10 +33,19 @@ To change what the site shows, edit or add Markdown; components rarely need to c
 
 - defines the webpack import aliases `@components`, `@config`, `@fonts`, `@hooks`, `@images`, `@pages`, `@styles`, `@utils`. Use these instead of relative paths.
 - null-loads `scrollreveal`, `animejs` and `miniraf` during SSR builds, because they touch `window`.
+- in `develop`, replaces Gatsby's bundled react-app ESLint pass with its minimal required-rules one: Gatsby only detects legacy `.eslintrc` files, and without one its ESLint 7 config fails the dev bundle.
 
 **Site config**: `src/config.js` holds the email, social links, nav links, brand colors and `srConfig()` (ScrollReveal options). `gatsby-config.js` holds the site metadata (title, description, siteUrl, twitter), the manifest, the remark plugin chain (`gatsby-remark-code-titles` must come before `gatsby-remark-prismjs`) and the Google Analytics ID. Personal identity is spread across `src/config.js`, `gatsby-config.js`, `src/components/sections/{hero,about}.js`, `src/images/me.jpg`, `static/resume.pdf` and `static/og.png`.
 
-**Layout and animation**: every page wraps itself in `<Layout location={location}>` (`src/components/layout.js`). Layout provides the styled-components `ThemeProvider`, `GlobalStyle`, `Head` (SEO through react-helmet), Nav, the fixed side Social/Email rails and the Footer. On `/` it first shows the animated `Loader` (animejs) and mounts the content when the animation finishes, then scrolls to `location.hash`. Sections reveal on scroll through the shared `sr` instance (`src/utils/sr.js`, null during SSR) and `sr.reveal(ref.current, srConfig())`, skipped when `usePrefersReducedMotion()` is true. Keep this guard pattern in new animated components.
+**Layout and animation**: every page wraps itself in `<Layout location={location}>` (`src/components/layout.js`). Layout provides the styled-components `StyleSheetManager` (vendor prefixes on) and `ThemeProvider`, `GlobalStyle`, Nav, the fixed side Social/Email rails and the Footer. On `/` it first shows the animated `Loader` (animejs) and mounts the content when the animation finishes, then scrolls to `location.hash`. Sections reveal on scroll through the shared `sr` instance (`src/utils/sr.js`, null during SSR) and `sr.reveal(ref.current, srConfig())`, skipped when `usePrefersReducedMotion()` is true. Keep this guard pattern in new animated components.
+
+**Head / SEO**: pages and templates export a Gatsby Head API `Head` that renders `<Seo title=... pathname={location.pathname} />` (`src/components/seo.js`); `<html lang>` is set in `gatsby-ssr.js`. Don't attach `Head.propTypes`: Gatsby strips the `Head` export from the page bundle, so that statement throws in `gatsby develop`.
+
+**React 19 / styled-components 6 rules**:
+
+- every `<CSSTransition>` needs a `nodeRef` attached to the animated DOM element (`findDOMNode` is gone); function components take `ref` as a normal prop (see `Menu`).
+- props that only drive styles must be transient (`$menuOpen`), otherwise styled-components forwards them to the DOM.
+- anything rendered at build time must render identically in the browser: format dates with an explicit locale and `timeZone: 'UTC'` to avoid hydration errors.
 
 **Styling**: styled-components only. Design tokens are CSS custom properties in `src/styles/variables.js` (colors `--navy`, `--slate`, `--green`…, font sizes `--fz-*`, fonts). Reusable CSS snippets are in `src/styles/mixins.js` and are used as `${({ theme }) => theme.mixins.flexCenter}`. Breakpoints are in `theme.bp`. Shared classes (`.numbered-heading`, `.big-heading`, etc.) live in `GlobalStyle.js`.
 
