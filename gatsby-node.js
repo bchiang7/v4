@@ -69,7 +69,21 @@ exports.createPages = async ({ actions, graphql, reporter }) => {
 };
 
 // https://www.gatsbyjs.org/docs/node-apis/#onCreateWebpackConfig
-exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
+exports.onCreateWebpackConfig = ({ stage, loaders, plugins, actions, getConfig }) => {
+  // Gatsby only recognizes legacy .eslintrc files as a project ESLint config. Without one,
+  // `gatsby develop` lints with its own bundled react-app config (ESLint 7). This project is
+  // linted with eslint.config.js instead, so keep only the rules Gatsby itself requires
+  // (what Gatsby does when it does find a project config).
+  if (stage === 'develop') {
+    const config = getConfig();
+    config.plugins = config.plugins.map(plugin =>
+      plugin && plugin.constructor.name === 'ESLintWebpackPlugin'
+        ? plugins.eslintRequired()
+        : plugin,
+    );
+    actions.replaceWebpackConfig(config);
+  }
+
   // https://www.gatsbyjs.org/docs/debugging-html-builds/#fixing-third-party-modules
   if (stage === 'build-html' || stage === 'develop-html') {
     actions.setWebpackConfig({
