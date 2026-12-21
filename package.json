@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "animejs": "^3.1.0",
-    "babel-plugin-styled-components": "^1.12.0",
+    "babel-plugin-styled-components": "^2.4.0",
     "gatsby": "^5.16.1",
     "gatsby-plugin-google-analytics": "^5.16.0",
     "gatsby-plugin-image": "^3.16.0",
@@ -56,7 +56,7 @@
     "react-dom": "^18.3.1",
     "react-transition-group": "^4.3.0",
     "scrollreveal": "^4.0.5",
-    "styled-components": "^5.3.0"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
