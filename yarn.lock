@@ -2659,10 +2659,10 @@ ajv@^8.0.0, ajv@^8.0.1, ajv@^8.20.0:
     json-schema-traverse "^1.0.0"
     require-from-string "^2.0.2"
 
-animejs@^3.1.0:
-  version "3.2.2"
-  resolved "https://registry.yarnpkg.com/animejs/-/animejs-3.2.2.tgz#59be98c58834339d5847f4a70ddba74ac75b6afc"
-  integrity sha512-Ao95qWLpDPXXM+WrmwcKbl6uNlC5tjnowlaRYtuVDHHoygjtIPfDUoK9NthrlZsQSKjZXlmji2TrBUAVbiH0LQ==
+animejs@^5.1.0:
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/animejs/-/animejs-5.1.0.tgz#40f36aa64edbe880af86a9eca52316e37a7a02be"
+  integrity sha512-T/4rpAwK5rkdZ5qtmMThPm5nW1pkFvPRWN2iU3Inqp4LfJSwGdLCx+keG13hAxbiar9I6EdcIBe7lP5DdzrOsg==
 
 anser@^2.1.1:
   version "2.4.0"
