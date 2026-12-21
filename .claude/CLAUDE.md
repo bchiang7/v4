@@ -21,6 +21,7 @@ There is no test suite. A Husky pre-commit hook runs `lint-staged`, which applie
 A Gatsby static site: a single-page portfolio (`/`), a project archive (`/archive`) and a blog called "Pensieve" (`/pensieve`). Deployed on Netlify.
 
 **Content lives in Markdown under `content/`, not in components.** `gatsby-source-filesystem` loads `content/`, and `gatsby-transformer-remark` turns it into `MarkdownRemark` nodes. Each consumer selects its content type by filtering on `fileAbsolutePath` with a regex:
+
 - `content/jobs/<Company>/index.md`: Experience tabs (`sections/jobs.js`). Frontmatter: `date`, `title`, `company`, `location`, `range`, `url`; the body is a bullet list.
 - `content/featured/<Name>/index.md`: Featured projects with a `cover` image next to the file (`sections/featured.js`). Ordered by `date`, which here is just a sort key such as `'1'`.
 - `content/projects/*.md`: Project grid on the home page (`sections/projects.js`, hides those with `showInProjects: false`) and the full table in `pages/archive.js`. Frontmatter: `tech`, `github`, `external`, `company`.
@@ -29,6 +30,7 @@ A Gatsby static site: a single-page portfolio (`/`), a project archive (`/archiv
 To change what the site shows, edit or add Markdown; components rarely need to change.
 
 **Programmatic pages (`gatsby-node.js`)**: it creates a page per post (`src/templates/post.js`) and per tag at `/pensieve/tags/<kebab-tag>/` (`src/templates/tag.js`). `draft: true` posts are hidden from the Pensieve listing and tag index, but `gatsby-node` still creates their pages. `gatsby-node.js` also:
+
 - defines the webpack import aliases `@components`, `@config`, `@fonts`, `@hooks`, `@images`, `@pages`, `@styles`, `@utils`. Use these instead of relative paths.
 - null-loads `scrollreveal`, `animejs` and `miniraf` during SSR builds, because they touch `window`.
 
