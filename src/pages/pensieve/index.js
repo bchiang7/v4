@@ -208,10 +208,6 @@ export default PensievePage;
 
 export const Head = ({ location }) => <Seo title="Pensieve" pathname={location.pathname} />;
 
-Head.propTypes = {
-  location: PropTypes.object.isRequired,
-};
-
 export const pageQuery = graphql`
   {
     allMarkdownRemark(

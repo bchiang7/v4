@@ -95,11 +95,6 @@ export const Head = ({ data, location }) => (
   <Seo title={data.markdownRemark.frontmatter.title} pathname={location.pathname} />
 );
 
-Head.propTypes = {
-  data: PropTypes.object.isRequired,
-  location: PropTypes.object.isRequired,
-};
-
 PostTemplate.propTypes = {
   data: PropTypes.object,
   location: PropTypes.object,

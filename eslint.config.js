@@ -60,6 +60,9 @@ module.exports = [
 
       // React
       'react/no-unescaped-entities': ['error', { forbid: ['>', '"', '}'] }],
+      // Gatsby passes these to pages and their `Head` export. `Head` can't carry propTypes:
+      // Gatsby strips the export from the page bundle, so `Head.propTypes = ...` would throw.
+      'react/prop-types': ['error', { ignore: ['location', 'data', 'pageContext'] }],
       'react/react-in-jsx-scope': 'off',
     },
   },

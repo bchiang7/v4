@@ -27,7 +27,3 @@ IndexPage.propTypes = {
 export default IndexPage;
 
 export const Head = ({ location }) => <Seo pathname={location.pathname} />;
-
-Head.propTypes = {
-  location: PropTypes.object.isRequired,
-};
