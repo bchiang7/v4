@@ -19,29 +19,34 @@ const StyledAboutSection = styled.section`
   }
 `;
 const StyledText = styled.div`
-  ul.skills-list {
+  .skills-list {
     display: grid;
-    grid-template-columns: 1fr;
-    grid-gap: 0 10px;
-    padding: 0;
-    margin: 20px 0 0 0;
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 20px 25px;
+    margin: 30px 0 0 0;
 
-    li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+
+    dt {
+      margin-bottom: 5px;
+      color: var(--green);
       font-family: var(--font-mono);
       font-size: var(--fz-xs);
+    }
 
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
-      }
+    dd {
+      margin: 0;
+      font-size: var(--fz-md);
+    }
+  }
+
+  /* More room, for the text to be as tall as the person next to it; see measure() in particles.js */
+  @media (min-width: 769px) {
+    .skills-list {
+      grid-row-gap: 36px;
+      margin-top: 44px;
     }
   }
 `;
@@ -49,9 +54,14 @@ const StyledPic = styled.div`
   position: relative;
   max-width: 300px;
 
+  /* The particles draw the photo here instead; it keeps its place and its description */
+  html[data-particles] & .wrapper {
+    opacity: 0;
+  }
+
   @media (max-width: 768px) {
     margin: 50px auto 0;
-    width: 70%;
+    max-width: 480px;
   }
 
   .wrapper {
@@ -126,15 +136,31 @@ const About = () => {
   }, []);
 
   const skills = [
-    'Security Architecture & Infrastructure',
-    'Cloud Security',
-    'AI Agents & LLM Security',
-    'Phishing & Awareness',
-    'Incident Response & Tabletops',
-    'Zero Trust & Identity',
-    'Vulnerability Management',
-    'Security Automation',
-    'Full-Stack Engineering',
+    {
+      group: 'Incident response',
+      items: 'incident handling, tabletop exercises, business continuity, open source intelligence',
+    },
+    {
+      group: 'AI security',
+      items: 'AI agents, secure use of language models, AI risk evaluation',
+    },
+    {
+      group: 'Architecture & cloud',
+      items: 'security architecture, cloud security, system and network hardening',
+    },
+    {
+      group: 'Identity & Zero Trust',
+      items: 'access management, multi-factor authentication, privileged access reviews',
+    },
+    {
+      group: 'Monitoring & endpoint',
+      items:
+        'security monitoring, endpoint protection, data loss prevention, vulnerability management',
+    },
+    {
+      group: 'Automation & development',
+      items: 'security automation, scripting, internal tools, web development',
+    },
   ];
 
   return (
@@ -145,17 +171,27 @@ const About = () => {
         <StyledText>
           <div>
             <p>
-              Hi, I’m Răzvan, an Information Security Engineer based in Timișoara. I’ve spent the last six years at Bitdefender, working on vulnerability management, security architecture, incident response, security automation and a lot more. A lot of my work right now is on AI agents in security operations and building internal tools that get adopted across the company.
+              I’m an information security engineer based in Timișoara, Romania. I&nbsp;joined
+              Bitdefender in 2019 as a system administrator and moved to information security in
+              2021.
             </p>
-            <p>Areas I focus on:</p>
+            <p>
+              I work mainly on incident response, security architecture and identity, and I&nbsp;use
+              AI agents and scripting to automate recurring tasks.
+            </p>
           </div>
 
-          <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
-          </ul>
+          <dl className="skills-list">
+            {skills.map(({ group, items }) => (
+              <div key={group}>
+                <dt>{group}</dt>
+                <dd>{items}</dd>
+              </div>
+            ))}
+          </dl>
         </StyledText>
 
-        <StyledPic>
+        <StyledPic className="portrait">
           <div className="wrapper">
             <StaticImage
               className="img"
@@ -163,7 +199,7 @@ const About = () => {
               width={500}
               quality={95}
               formats={['AUTO', 'WEBP', 'AVIF']}
-              alt="Headshot"
+              alt="Portrait of Răzvan Bibarț"
             />
           </div>
         </StyledPic>

@@ -8,7 +8,7 @@ publish = "public"
 
 # Environment variables
 [build.environment]
-NODE_VERSION = "20"
+NODE_VERSION = "24.22.1"
 NPM_FLAGS = "--production=false"
 
 # Cache settings for better performance

@@ -1,5 +1,6 @@
 module.exports = {
   email: 'hello@razvanbibart.com',
+  homeTitle: 'Răzvan Bibarț | Information Security Engineer',
 
   socialMedia: [
     {
@@ -15,7 +16,7 @@ module.exports = {
       url: 'https://www.linkedin.com/in/bibart-razvan',
     },
     {
-      name: 'Codepen',
+      name: 'Facebook',
       url: 'https://www.facebook.com/bibart.razvan/',
     },
   ],
@@ -30,7 +31,7 @@ module.exports = {
       url: '/#jobs',
     },
     {
-      name: 'Work',
+      name: 'Side Quests',
       url: '/#projects',
     },
     {
@@ -59,5 +60,7 @@ module.exports = {
     useDelay: 'always',
     viewFactor,
     viewOffset: { top: 0, right: 0, bottom: 0, left: 0 },
+    // The headings come into focus at the same moment, see GlobalStyle
+    beforeReveal: element => element.classList.add('is-revealed'),
   }),
 };

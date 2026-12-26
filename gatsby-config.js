@@ -3,13 +3,13 @@ const config = require('./src/config');
 module.exports = {
   siteMetadata: {
     title: 'Răzvan Bibarț',
-    description: 'Răzvan Bibarț is a security engineer',
+    description:
+      'Information Security Engineer in Timișoara, Romania. Incident response, security architecture, identity and automation.',
     siteUrl: 'https://razvanbibart.com', 
     image: '/og.png', 
     twitterUsername: '@bibartr',
   },
   plugins: [
-    `gatsby-plugin-react-helmet`,
     `gatsby-plugin-styled-components`,
     `gatsby-plugin-image`,
     `gatsby-plugin-sharp`,
@@ -32,34 +32,30 @@ module.exports = {
             }
           }
         `,
-        resolvePages: ({ allSitePage: { nodes } }) => {
-          return nodes.map(node => {
+        resolvePages: ({ allSitePage: { nodes } }) =>
+          nodes.map(node => {
             const path = node.path;
             let priority = 0.5; // default priority
             let changefreq = 'monthly';
 
-            // Homepage - highest priority
             if (path === '/') {
+              // Homepage - highest priority
               priority = 1.0;
               changefreq = 'weekly';
-            }
-            // Important pages
-            else if (path === '/about/' || path === '/projects/' || path === '/archive/') {
+            } else if (path === '/about/' || path === '/projects/' || path === '/archive/') {
+              // Important pages
               priority = 0.9;
               changefreq = 'weekly';
-            }
-            // Blog posts and individual projects
-            else if (path.startsWith('/projects/') && path !== '/projects/') {
+            } else if (path.startsWith('/projects/') && path !== '/projects/') {
+              // Blog posts and individual projects
               priority = 0.8;
               changefreq = 'monthly';
-            }
-            // Job pages
-            else if (path.startsWith('/jobs/')) {
+            } else if (path.startsWith('/jobs/')) {
+              // Job pages
               priority = 0.6;
               changefreq = 'monthly';
-            }
-            // Other pages
-            else {
+            } else {
+              // Other pages
               priority = 0.5;
               changefreq = 'yearly';
             }
@@ -69,8 +65,7 @@ module.exports = {
               priority,
               changefreq,
             };
-          });
-        },
+          }),
         serialize: ({ path, priority, changefreq }) => ({
           url: `https://razvanbibart.com${path}`,
           changefreq,
@@ -85,7 +80,7 @@ module.exports = {
         policy: [{ 
           userAgent: '*', 
           allow: '/',
-          disallow: ['/__gatsby/', '/page-data/', '/static/']
+          disallow: ['/__gatsby/', '/page-data/', '/static/'],
         }],
         sitemap: 'https://razvanbibart.com/sitemap-index.xml',
       },

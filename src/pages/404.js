@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'gatsby';
-import { Helmet } from 'react-helmet';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { TransitionGroup } from 'react-transition-group';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { navDelay } from '@utils';
-import { Layout } from '@components';
+import { Head as PageHead, Layout, Transition } from '@components';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledMainContainer = styled.main`
@@ -50,16 +49,14 @@ const NotFoundPage = ({ location }) => {
 
   return (
     <Layout location={location}>
-      <Helmet title="Page Not Found" />
-
       {prefersReducedMotion ? (
         <>{content}</>
       ) : (
         <TransitionGroup component={null}>
           {isMounted && (
-            <CSSTransition timeout={500} classNames="fadeup">
+            <Transition timeout={500} classNames="fadeup">
               {content}
-            </CSSTransition>
+            </Transition>
           )}
         </TransitionGroup>
       )}
@@ -72,3 +69,6 @@ NotFoundPage.propTypes = {
 };
 
 export default NotFoundPage;
+
+// No Head.propTypes here: gatsby develop takes Head out of the page, and that line would fail
+export const Head = props => <PageHead {...props} title="Page Not Found" />;

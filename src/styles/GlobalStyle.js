@@ -207,6 +207,23 @@ const GlobalStyle = createGlobalStyle`
     }
   }
 
+  @keyframes come-into-focus {
+    from {
+      filter: blur(12px);
+    }
+    to {
+      filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .numbered-heading.is-revealed,
+    .is-revealed > .numbered-heading,
+    .is-revealed > .title {
+      animation: come-into-focus 0.7s 0.2s var(--easing) backwards;
+    }
+  }
+
   img,
   svg,
   .gatsby-image-wrapper {

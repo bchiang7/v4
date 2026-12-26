@@ -24,6 +24,19 @@ const button = css`
   }
 `;
 
+// The colour of a button fills it from the left
+const fillOnHover = css`
+  background: linear-gradient(var(--green), var(--green)) no-repeat left / 0 100%;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-size: 100% 100%;
+    color: var(--navy);
+    outline: none;
+  }
+`;
+
 const mixins = {
   flexCenter: css`
     display: flex;
@@ -88,8 +101,8 @@ const mixins = {
   button,
 
   smallButton: css`
+    ${fillOnHover};
     color: var(--green);
-    background-color: transparent;
     border: 1px solid var(--green);
     border-radius: var(--border-radius);
     padding: 0.75rem 1rem;
@@ -99,20 +112,14 @@ const mixins = {
     text-decoration: none;
     cursor: pointer;
     transition: var(--transition);
-    &:hover,
-    &:focus,
-    &:active {
-      background-color: var(--green-tint);
-      outline: none;
-    }
     &:after {
       display: none !important;
     }
   `,
 
   bigButton: css`
+    ${fillOnHover};
     color: var(--green);
-    background-color: transparent;
     border: 1px solid var(--green);
     border-radius: var(--border-radius);
     padding: 1.25rem 1.75rem;
@@ -122,12 +129,6 @@ const mixins = {
     text-decoration: none;
     cursor: pointer;
     transition: var(--transition);
-    &:hover,
-    &:focus,
-    &:active {
-      background-color: var(--green-tint);
-      outline: none;
-    }
     &:after {
       display: none !important;
     }

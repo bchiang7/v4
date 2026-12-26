@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
-import { CSSTransition } from 'react-transition-group';
 import styled from 'styled-components';
 import { srConfig } from '@config';
 import { KEY_CODES } from '@utils';
 import sr from '@utils/sr';
+import { Transition } from '@components';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledJobsSection = styled.section`
@@ -82,7 +82,7 @@ const StyledTabButton = styled.button`
   padding: 0 20px 2px;
   border-left: 2px solid var(--lightest-navy);
   background-color: transparent;
-  color: ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--slate)')};
+  color: ${({ $isActive }) => ($isActive ? 'var(--green)' : 'var(--slate)')};
   font-family: var(--font-mono);
   font-size: var(--fz-xs);
   text-align: left;
@@ -92,11 +92,11 @@ const StyledTabButton = styled.button`
     display: block;
   }
 
-  .tab-duration {
+  .tab-role {
     display: block;
     margin-top: 2px;
     font-size: var(--fz-xxs);
-    opacity: 0.6;
+    opacity: 0.8;
   }
 
   @media (max-width: 768px) {
@@ -104,20 +104,15 @@ const StyledTabButton = styled.button`
   }
   @media (max-width: 600px) {
     ${({ theme }) => theme.mixins.flexCenter};
-    flex-direction: row;
+    flex-direction: column;
     flex-shrink: 0;
     width: auto;
     min-width: auto;
-    height: 42px;
     padding: 0 15px;
     border-left: 0;
     border-bottom: 2px solid
-      ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--lightest-navy)')};
+      ${({ $isActive }) => ($isActive ? 'var(--green)' : 'var(--lightest-navy)')};
     text-align: center;
-
-    .tab-duration {
-      display: none;
-    }
   }
 
   &:hover,
@@ -135,7 +130,7 @@ const StyledHighlight = styled.div`
   height: var(--tab-height);
   border-radius: var(--border-radius);
   background: var(--green);
-  transform: translateY(calc(${({ activeTabId }) => activeTabId} * var(--tab-height)));
+  transform: translateY(calc(${({ $activeTabId }) => $activeTabId} * var(--tab-height)));
   transition: transform 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition-delay: 0.1s;
 
@@ -252,13 +247,31 @@ const StyledTabPanel = styled.div`
     font-size: var(--fz-xs);
   }
 
-  .range-duration {
+  .range-details {
     display: block;
     margin-top: 2px;
     opacity: 0.7;
-    @media (min-width: 601px) {
-      display: none;
-    }
+  }
+`;
+
+const StyledBackground = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 50px;
+  margin-top: 50px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+
+  h3 {
+    margin-bottom: 15px;
+    font-size: var(--fz-xxl);
+    font-weight: 500;
+  }
+
+  ul {
+    ${({ theme }) => theme.mixins.fancyList};
   }
 `;
 
@@ -278,32 +291,56 @@ const MONTHS = [
 ];
 
 const parseRangePart = s => {
-  if (!s) return null;
+  if (!s) {
+    return null;
+  }
   if (s.trim() === 'Present') {
     const now = new Date();
     return { month: now.getMonth(), year: now.getFullYear(), isPresent: true };
   }
   const m = s.trim().match(/^(?:([A-Za-z]+)\s+)?(\d{4})$/);
-  if (!m) return null;
-  const monthIdx = m[1] ? MONTHS.indexOf(m[1]) : 0;
-  return { month: monthIdx >= 0 ? monthIdx : 0, year: parseInt(m[2], 10) };
+  if (!m) {
+    return null;
+  }
+  const monthIdx = MONTHS.indexOf(m[1]);
+  return { month: monthIdx >= 0 ? monthIdx : null, year: parseInt(m[2], 10) };
 };
 
 const computeDuration = range => {
-  if (!range || typeof range !== 'string') return null;
+  if (!range || typeof range !== 'string') {
+    return null;
+  }
   const parts = range.split(/\s*[-–]\s*/);
-  if (parts.length !== 2) return null;
+  if (parts.length !== 2) {
+    return null;
+  }
   const start = parseRangePart(parts[0]);
   const end = parseRangePart(parts[1]);
-  if (!start || !end) return null;
-  let totalMonths = (end.year - start.year) * 12 + (end.month - start.month) + 1;
-  if (totalMonths < 1) totalMonths = 1;
+  if (!start || !end) {
+    return null;
+  }
+  // Without both months, only whole years can be stated
+  if (start.month === null || end.month === null) {
+    const wholeYears = end.year - start.year;
+    if (wholeYears < 1) {
+      return null;
+    }
+    return `${wholeYears} ${wholeYears === 1 ? 'year' : 'years'}`;
+  }
+  const totalMonths = Math.max(
+    (end.year - start.year) * 12 + (end.month - start.month) + 1,
+    1,
+  );
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
   const yLabel = years === 1 ? 'year' : 'years';
   const mLabel = months === 1 ? 'month' : 'months';
-  if (years === 0) return `${months} ${mLabel}`;
-  if (months === 0) return `${years} ${yLabel}`;
+  if (years === 0) {
+    return `${months} ${mLabel}`;
+  }
+  if (months === 0) {
+    return `${years} ${yLabel}`;
+  }
   return `${years} ${yLabel} and ${months} ${mLabel}`;
 };
 
@@ -311,6 +348,11 @@ const COMPANY_LOGOS = {
   Bitdefender: '/bd-logo.webp',
   'Elettrosud Group': '/es-logo.png',
   'Liceul Teoretic Pâncota': '/logo-ltp.png',
+};
+
+const LOGO_CLASSES = {
+  Bitdefender: 'no-frame',
+  'Liceul Teoretic Pâncota': 'tight',
 };
 
 const Jobs = () => {
@@ -342,14 +384,17 @@ const Jobs = () => {
     const aCurrent = aRange.includes('Present');
     const bCurrent = bRange.includes('Present');
     // Current jobs first
-    if (aCurrent && !bCurrent) return -1;
-    if (!aCurrent && bCurrent) return 1;
+    if (aCurrent && !bCurrent) {
+      return -1;
+    }
+    if (!aCurrent && bCurrent) {
+      return 1;
+    }
     // Within past: keep date DESC (already sorted by GraphQL)
     return 0;
   });
 
   const [activeTabId, setActiveTabId] = useState(0);
-  const [tabFocus, setTabFocus] = useState(null);
   const tabs = useRef([]);
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -362,36 +407,28 @@ const Jobs = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const focusTab = () => {
-    if (tabs.current[tabFocus]) {
-      tabs.current[tabFocus].focus();
-      return;
-    }
-    // If we're at the end, go to the start
-    if (tabFocus >= tabs.current.length) {
-      setTabFocus(0);
-    }
-    // If we're at the start, move to the end
-    if (tabFocus < 0) {
-      setTabFocus(tabs.current.length - 1);
-    }
+  // Move focus from the focused tab, wrapping around at both ends
+  const moveFocus = step => {
+    const count = tabs.current.length;
+    const focused = tabs.current.indexOf(document.activeElement);
+    const from = focused >= 0 ? focused : activeTabId;
+    tabs.current[(from + step + count) % count].focus();
   };
 
-  // Only re-run the effect if tabFocus changes
-  useEffect(() => focusTab(), [tabFocus]);
-
-  // Focus on tabs when using up & down arrow keys
+  // Up & down for the vertical list, left & right for the horizontal one on small screens
   const onKeyDown = e => {
     switch (e.key) {
-      case KEY_CODES.ARROW_UP: {
+      case KEY_CODES.ARROW_UP:
+      case KEY_CODES.ARROW_LEFT: {
         e.preventDefault();
-        setTabFocus(tabFocus - 1);
+        moveFocus(-1);
         break;
       }
 
-      case KEY_CODES.ARROW_DOWN: {
+      case KEY_CODES.ARROW_DOWN:
+      case KEY_CODES.ARROW_RIGHT: {
         e.preventDefault();
-        setTabFocus(tabFocus + 1);
+        moveFocus(1);
         break;
       }
 
@@ -409,14 +446,11 @@ const Jobs = () => {
         <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
           {jobsData &&
             jobsData.map(({ node }, i) => {
-              const { company, range } = node.frontmatter;
-              const isCurrent = typeof range === 'string' && range.includes('Present');
-              const duration = computeDuration(range);
+              const { title, company } = node.frontmatter;
               return (
                 <StyledTabButton
                   key={i}
-                  isActive={activeTabId === i}
-                  isCurrent={isCurrent}
+                  $isActive={activeTabId === i}
                   onClick={() => setActiveTabId(i)}
                   ref={el => (tabs.current[i] = el)}
                   id={`tab-${i}`}
@@ -425,21 +459,22 @@ const Jobs = () => {
                   aria-selected={activeTabId === i ? true : false}
                   aria-controls={`panel-${i}`}>
                   <span className="tab-company">{company}</span>
-                  {duration && <span className="tab-duration">{duration}</span>}
+                  <span className="tab-role">{title}</span>
                 </StyledTabButton>
               );
             })}
-          <StyledHighlight activeTabId={activeTabId} />
+          <StyledHighlight $activeTabId={activeTabId} />
         </StyledTabList>
 
         <StyledTabPanels>
           {jobsData &&
             jobsData.map(({ node }, i) => {
               const { frontmatter, html } = node;
-              const { title, url, company, range } = frontmatter;
+              const { title, url, company, location, range } = frontmatter;
+              const details = [computeDuration(range), location].filter(Boolean).join(' · ');
 
               return (
-                <CSSTransition key={i} in={activeTabId === i} timeout={250} classNames="fade">
+                <Transition key={i} in={activeTabId === i} timeout={250} classNames="fade">
                   <StyledTabPanel
                     id={`panel-${i}`}
                     role="tabpanel"
@@ -449,14 +484,7 @@ const Jobs = () => {
                     hidden={activeTabId !== i}>
                     <div className="job-header">
                       {COMPANY_LOGOS[company] && (
-                        <div
-                          className={`company-logo ${
-                            company === 'Bitdefender'
-                              ? 'no-frame'
-                              : company === 'Liceul Teoretic Pâncota'
-                              ? 'tight'
-                              : ''
-                          }`.trim()}>
+                        <div className={`company-logo ${LOGO_CLASSES[company] || ''}`.trim()}>
                           <img src={COMPANY_LOGOS[company]} alt={company} />
                         </div>
                       )}
@@ -472,20 +500,34 @@ const Jobs = () => {
                         </h3>
                         <p className="range">
                           {range}
-                          {computeDuration(range) && (
-                            <span className="range-duration">{computeDuration(range)}</span>
-                          )}
+                          {details && <span className="range-details">{details}</span>}
                         </p>
                       </div>
                     </div>
 
                     <div dangerouslySetInnerHTML={{ __html: html }} />
                   </StyledTabPanel>
-                </CSSTransition>
+                </Transition>
               );
             })}
         </StyledTabPanels>
       </div>
+
+      <StyledBackground>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>M.Sc. Informatics, Aurel Vlaicu University, Arad, 2012 - 2014</li>
+            <li>B.Sc. Informatics, Aurel Vlaicu University, Arad, 2009 - 2012</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <ul>
+            <li>Romanian (native), English (professional), Italian (conversational)</li>
+          </ul>
+        </div>
+      </StyledBackground>
     </StyledJobsSection>
   );
 };

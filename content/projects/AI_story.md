@@ -4,7 +4,7 @@ title: 'A tale of cyber resilience and expertise'
 github: ''
 external: 'https://razvanbibart.com/story'
 tech:
-  - Artificial Inteligence
+  - Artificial Intelligence
 company: 'RBI'
 showInProjects: true
 ---

@@ -104,7 +104,7 @@ const Footer = () => {
         </ul>
       </StyledSocialLinks>
 
-      <StyledCredit tabindex="-1">
+      <StyledCredit>
         <a href="https://github.com/bchiang7/v4">
           <div>Edited by Răzvan Bibarț - Credits to Brittany Chiang</div>
         </a>

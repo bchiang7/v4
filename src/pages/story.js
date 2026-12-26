@@ -1,10 +1,9 @@
 import React, { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
-import { Layout } from '@components';
+import { Head as PageHead, Layout } from '@components';
 import { usePrefersReducedMotion } from '@hooks';
 import videoSrc from '../videos/cyberia.mp4';
 
@@ -85,8 +84,6 @@ const StoryPage = ({ location }) => {
 
   return (
     <Layout location={location}>
-      <Helmet title="ZEN STORY - Story" />
-
       <main>
         <header ref={revealTitle}>
           <h1 className="big-heading">Zen Story</h1>
@@ -96,6 +93,8 @@ const StoryPage = ({ location }) => {
         <StyledStoryContainer>
           {/* Video Section */}
           <section>
+            {/* The video has sound, but there is no captions file for it yet */}
+            {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video controls>
               <source src={videoSrc} type="video/mp4" />
               Your browser does not support the video tag.
@@ -120,7 +119,7 @@ const StoryPage = ({ location }) => {
                 Ransomware began encrypting the company’s essential data, and the breach in the network threatened to cause digital chaos throughout VortexTech's system. The management, aware of the gravity of the situation and the potential impact on the entire digital ecosystem of the city, decided that a specialist with exceptional expertise and remarkable crisis resolution ability needed to intervene. Thus, they called Zen, a cybersecurity engineer known for his efficiency and reputation as a savior in the face of cyber threats.
               </p>
               <p>
-                Zen arrived at the office wearing a shirt that read "No hacker gets through!" and carrying a backpack full of advanced equipment that could rival the most sophisticated gadgets from a sci-fi film. The atmosphere in the office was electrifying and panicked, but Zen maintained a professional calm, knowing that every minute counted.
+                Zen arrived at the office wearing a shirt that read “No hacker gets through!” and carrying a backpack full of advanced equipment that could rival the most sophisticated gadgets from a sci-fi film. The atmosphere in the office was electrifying and panicked, but Zen maintained a professional calm, knowing that every minute counted.
               </p>
               <p>
                 The first thing he did was examine the network traffic and logs using state-of-the-art tools. With the help of these sophisticated tools, Zen quickly identified that the attackers were exploiting a vulnerability in the DNS system, using a complex technique that seemed to be inspired by a futuristic scenario. He reconfigured the firewalls to block suspicious traffic and strengthened network protection, creating a security barrier reminiscent of a “virtual shield,” providing an extra layer of protection.
@@ -150,3 +149,12 @@ StoryPage.propTypes = {
 };
 
 export default StoryPage;
+
+// No Head.propTypes here: gatsby develop takes Head out of the page, and that line would fail
+export const Head = props => (
+  <PageHead
+    {...props}
+    title="Zen Story"
+    description="Zen Story: a short piece of cybersecurity fiction, written with the help of AI, about an engineer who stops a ransomware attack."
+  />
+);

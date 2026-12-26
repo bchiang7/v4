@@ -1,13 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
-import { useLocation } from '@reach/router';
 import { useStaticQuery, graphql } from 'gatsby';
+import { homeTitle } from '@config';
 
-// https://www.gatsbyjs.com/docs/add-seo-component/
+// What a page exports as its Head, see https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-head/
 
-const Head = ({ title, description, image }) => {
-  const { pathname } = useLocation();
+const Head = ({ location, title = null, description = null, image = null }) => {
+  const { pathname } = location;
 
   const { site } = useStaticQuery(
     graphql`
@@ -34,15 +33,16 @@ const Head = ({ title, description, image }) => {
   } = site.siteMetadata;
 
   const seo = {
-    title: title || defaultTitle,
+    title: title || (pathname === '/' ? homeTitle : defaultTitle),
     description: description || defaultDescription,
     image: `${siteUrl}${image || defaultImage}`,
     url: `${siteUrl}${pathname}`,
   };
 
   return (
-    <Helmet title={title} defaultTitle={seo.title} titleTemplate={`%s | ${defaultTitle}`}>
+    <>
       <html lang="en" />
+      <title>{title ? `${title} | ${defaultTitle}` : seo.title}</title>
 
       <meta name="description" content={seo.description} />
       <meta name="image" content={seo.image} />
@@ -60,20 +60,15 @@ const Head = ({ title, description, image }) => {
       <meta name="twitter:image" content={seo.image} />
 
       <meta name="google-site-verification" content="JsfBMdPnoW80TX1G1Kp4kiEhTcT50kld4Im0B_GKUZU" />
-    </Helmet>
+    </>
   );
 };
 
 export default Head;
 
 Head.propTypes = {
+  location: PropTypes.object.isRequired,
   title: PropTypes.string,
   description: PropTypes.string,
   image: PropTypes.string,
-};
-
-Head.defaultProps = {
-  title: null,
-  description: null,
-  image: null,
 };

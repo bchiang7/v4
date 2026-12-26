@@ -1,5 +1,5 @@
 ---
-date: '1'
+date: '01'
 title: 'Enligency'
 cover: './enligency.png'
 external: 'https://web.archive.org/web/20230306211458/https://enligency.eu/'
@@ -8,4 +8,4 @@ tech:
 showInProjects: true
 ---
 
-Enligency website
+Earlier website, archived copy.

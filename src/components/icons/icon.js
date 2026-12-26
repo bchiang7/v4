@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import {
   IconAppStore,
   IconBookmark,
-  IconCodepen,
   IconExternal,
+  IconFacebook,
   IconFolder,
   IconFork,
   IconGitHub,
@@ -23,10 +23,10 @@ const Icon = ({ name }) => {
       return <IconAppStore />;
     case 'Bookmark':
       return <IconBookmark />;
-    case 'Codepen':
-      return <IconCodepen />;
     case 'External':
       return <IconExternal />;
+    case 'Facebook':
+      return <IconFacebook />;
     case 'Folder':
       return <IconFolder />;
     case 'Fork':

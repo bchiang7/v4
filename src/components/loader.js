@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet';
 import PropTypes from 'prop-types';
-import anime from 'animejs';
+import { createDrawable, createTimeline } from 'animejs';
 import styled from 'styled-components';
 import { IconLoader } from '@components/icons';
+import { usePrefersReducedMotion } from '@hooks';
 
 const StyledLoader = styled.div`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -21,7 +21,7 @@ const StyledLoader = styled.div`
     width: max-content;
     max-width: 100px;
     transition: var(--transition);
-    opacity: ${props => (props.isMounted ? 1 : 0)};
+    opacity: ${props => (props.$isMounted ? 1 : 0)};
     svg {
       display: block;
       width: 100%;
@@ -38,53 +38,58 @@ const StyledLoader = styled.div`
 
 const Loader = ({ finishLoading }) => {
   const [isMounted, setIsMounted] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const animate = () => {
-    const loader = anime.timeline({
-      complete: () => finishLoading(),
+    const loader = createTimeline({
+      onComplete: () => finishLoading(),
     });
 
     loader
-      .add({
-        targets: '#logo path',
-        delay: 300,
-        duration: 1500,
-        easing: 'easeInOutQuart',
-        strokeDashoffset: [anime.setDashoffset, 0],
+      .add(createDrawable('#logo path'), {
+        duration: 450,
+        ease: 'inOutQuart',
+        draw: ['0 0', '0 1'],
       })
-      .add({
-        targets: '#logo #B',
-        duration: 700,
-        easing: 'easeInOutQuart',
+      .add('#logo #B', {
+        duration: 150,
+        ease: 'inOutQuart',
         opacity: 1,
       })
-      .add({
-        targets: '#logo',
-        delay: 500,
-        duration: 300,
-        easing: 'easeInOutQuart',
+      .add('#logo', {
+        delay: 50,
+        duration: 150,
+        ease: 'inOutQuart',
         opacity: 0,
         scale: 0.1,
       })
-      .add({
-        targets: '.loader',
-        duration: 200,
-        easing: 'easeInOutQuart',
+      .add('.loader', {
+        duration: 100,
+        ease: 'inOutQuart',
         opacity: 0,
         zIndex: -1,
       });
   };
 
+  // The page is not scrolled under the loader
   useEffect(() => {
+    document.body.classList.add('hidden');
+    return () => document.body.classList.remove('hidden');
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      finishLoading();
+      return;
+    }
+
     const timeout = setTimeout(() => setIsMounted(true), 10);
     animate();
     return () => clearTimeout(timeout);
   }, []);
 
   return (
-    <StyledLoader className="loader" isMounted={isMounted}>
-      <Helmet bodyAttributes={{ class: `hidden` }} />
-
+    <StyledLoader className="loader" $isMounted={isMounted}>
       <div className="logo-wrapper">
         <IconLoader />
       </div>

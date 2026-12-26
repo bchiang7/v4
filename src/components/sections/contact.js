@@ -13,6 +13,17 @@ const StyledContactSection = styled.section`
     margin: 0 auto 50px;
   }
 
+  /* At the end of the page the text is in the middle of the window: 70px is the footer */
+  @media (min-width: 1081px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    margin-bottom: 0;
+    padding: 70px 0 0;
+  }
+
   .overline {
     display: block;
     margin-bottom: 20px;

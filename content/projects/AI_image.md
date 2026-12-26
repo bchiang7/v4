@@ -4,7 +4,7 @@ title: 'Text-to-Image'
 github: ''
 external: 'https://ai.razvanbibart.com'
 tech:
-  - Artificial Inteligence
+  - Artificial Intelligence
 company: 'RBI'
 showInProjects: true
 ---
